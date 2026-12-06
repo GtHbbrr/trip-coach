@@ -40,6 +40,7 @@ De volledige structuur met configuraties voor de GCP-bridge, Cloudflare Workers,
 
 
 # 🚘 TeslaMate Trip Coach
+(initiele versie)
 
 Een actieve, spraakgestuurde AI-co-piloot en strategie-engineer voor lange Europese ritten met een **Tesla Model 3 Standard Range Plus (dec 2019 / MY2020, ~250k km, geen warmtepomp)**.
 
