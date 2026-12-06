@@ -1,5 +1,46 @@
 # 🚘 TeslaMate Trip Coach
 
+Een actieve, spraakgestuurde AI-co-piloot en strategie-engineer voor lange Europese ritten met een **Tesla Model 3 Standard Range Plus (dec 2019 / MY2020, ~250k km, geen warmtepomp)**, gedetailleerd beschreven in de projectdocumentatie.
+
+---
+
+## 🎯 Kernfilosofie
+* **Lokaal & Deterministisch:** Snelheid, verbruik, hoogte en laadcurves worden lokaal op de iPhone berekend (< 1 ms, offline-proof).
+* **On-Demand AI:** Gemini-rotatie via Cloudflare Workers wordt alleen ingezet bij strategische kantelpunten (~10–15 calls per 1.200 km) voor risico-afweging en spraakdialoog.
+* **Zero-Load GCP Bridge:** De bestaande `e2-micro` TeslaMate VM draait geen zware containers, maar stelt Mosquitto open via WebSockets (`wss://`) achter een Cloudflare Tunnel.
+
+---
+
+## 🏗️ Systeemarchitectuur
+De PWA op de iPhone 12 Mini combineert lokale sensor-fusie (MQTT + GPS) met externe OSINT-bronnen (Gemini, Supercharge.info, Open-Meteo, TomTom) via een lichtgewicht Cloudflare Worker, aangestuurd door de Tesla Fleet/Streaming API via GCP.
+
+---
+
+## 🚗 Voertuigprofiel (2019 Model 3 SR+)
+* **Accu & Thermisch:** ~40,5 kWh nettosapaciteit; geen warmtepomp (PTC-weerstand), waarbij voorverwarmen pas 25 km voor de lader start.
+* **Laadstrategie:** "Riding the Bottom" tussen 2% en 68% SOC (~70–78 kW gemiddeld); afkoppelen onder 55 kW.
+* **Kruissnelheid & Aankomst:** Standaard 125–130 km/u (of tijdelijk 112–118 km/u om een stop te winnen), sturend op een dynamische aankomst-SOC van ~2% zonder hard-coded marges.
+
+---
+
+## 🧠 Coaching & UX Principes
+* **Destination Discovery & Horizons:** Beheerst destination-detectie, 3 strategische horizon-checks (aan de paal, vertrekbriefing en halverwege de stint) en een sportieve "leermeester"-rol.
+* **Audio & Guards:** Splitst meldingen in Prio-1 (direct onderbrekend) en Prio-2 (tactvolle chime/OLED), met ingebouwde bewaking voor grensovergangen, tunnels (*Dead-Reckoning Shadow-SOC*), last-meter tolpleinen en eigen energie (*Self-Preservation*).
+
+---
+
+## 🗺️ Roadmap & Sprints
+* **Sprint 1 — Friday PoC (`docs/SPRINT_1.md`):** Werkende MVP voor de route Mont-de-Lans – Amsterdam met een vaste corridor, live MQTT en Siri-spraak.
+* **Sprint 2 — Long-Term (`docs/SPRINT_2.md`):** Dynamische Europese corridors en een geautomatiseerde Cloud Replay Trainer op historische TeslaMate-data.
+
+---
+
+## 📁 Repository Structuur
+De volledige structuur met configuraties voor de GCP-bridge, Cloudflare Workers, PWA en gedetailleerde documentatie (`SYSTEM_PROMPT.md`, sprint backlogs) is terug te vinden in de repository.
+
+
+# 🚘 TeslaMate Trip Coach
+
 Een actieve, spraakgestuurde AI-co-piloot en strategie-engineer voor lange Europese ritten met een **Tesla Model 3 Standard Range Plus (dec 2019 / MY2020, ~250k km, geen warmtepomp)**.
 
 Gebouwd om met **vrijwel 0 MB extra RAM** op een bestaande **GCP Always Free (`e2-micro`) TeslaMate VM** te draaien, met alle intelligentie, sensor-fusie en spraakinteractie in een **iOS Safari PWA (iPhone 12 Mini)** en on-demand **Cloudflare Workers (Gemini modelrotatie)**.
